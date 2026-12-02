@@ -1,3 +1,4 @@
-- [x] Add persistent English/Hebrew interface switch and translate visible app controls without changing user-created content.
-- [x] Add rating slider question with editable 1–100 default range, persisted settings, and saved numeric responses.
-- [x] Verify language switching and rating behavior.
+- [ ] Form animations chosen by the editor (entrance, question motion, background effect) shown in the form and builder.
+- [ ] Separate, redesigned Updates page with its own nav link.
+- [ ] Trash for deleted forms: restore, keep, or delete permanently.
+- [ ] Verify all three.
