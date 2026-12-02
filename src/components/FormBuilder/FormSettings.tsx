@@ -8,6 +8,8 @@ import { Button } from '@/components/ui/button';
 import { X, ImageIcon, Upload, Video, Image } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { Sparkles } from 'lucide-react';
+import { ENTRANCE_OPTIONS, FIELD_OPTIONS, BACKGROUND_OPTIONS, BUTTON_OPTIONS, SPEED_OPTIONS, resolveAnimations, type FormAnimationSettings } from '@/lib/formAnimations';
 
 interface FormSettingsProps {
   settings: {
@@ -21,6 +23,7 @@ interface FormSettingsProps {
     gradientDirection?: string;
     gradientEndColor?: string;
     backgroundMedia?: { type: 'image' | 'video' | 'youtube'; url: string };
+    animations?: FormAnimationSettings;
   };
   onUpdate: (settings: FormSettingsProps['settings']) => void;
   title: string;
@@ -171,6 +174,26 @@ const FormSettings = ({ settings, onUpdate, title, onTitleChange, description, o
               <p className="text-xs text-muted-foreground">{t("Add a background image, video, or YouTube video")}</p>
             </div>
           )}
+        </div>
+
+        <div className="space-y-3 rounded-xl border border-primary/40 bg-primary/5 p-3">
+          <div className="flex items-center gap-2"><Sparkles className="w-4 h-4 text-primary" /><Label className="text-foreground font-semibold">{t('Animations')}</Label></div>
+          <p className="text-xs text-muted-foreground">{t('Choose how the form moves and comes alive.')}</p>
+          {([
+            ['entrance', 'Form entrance', ENTRANCE_OPTIONS],
+            ['field', 'Question animation', FIELD_OPTIONS],
+            ['background', 'Background effect', BACKGROUND_OPTIONS],
+            ['button', 'Button effect', BUTTON_OPTIONS],
+            ['speed', 'Animation speed', SPEED_OPTIONS],
+          ] as const).map(([key, label, opts]) => (
+            <div key={key} className="space-y-1">
+              <Label className="text-xs text-muted-foreground">{t(label)}</Label>
+              <Select value={resolveAnimations(settings.animations)[key]} onValueChange={(value) => onUpdate({ ...settings, animations: { ...resolveAnimations(settings.animations), [key]: value } })}>
+                <SelectTrigger className="bg-background/50 border-border/50 h-9"><SelectValue /></SelectTrigger>
+                <SelectContent>{opts.map((o) => <SelectItem key={o.value} value={o.value}>{t(o.label)}</SelectItem>)}</SelectContent>
+              </Select>
+            </div>
+          ))}
         </div>
 
         <div className="space-y-2">

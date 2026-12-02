@@ -6,7 +6,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
-import { Plus, FileText, Trash2, Edit, LogOut, Sparkles, Pencil, Check, X, Eye, EyeOff, Settings, Users, Mail } from 'lucide-react';
+import { Plus, FileText, Trash2, Edit, LogOut, Sparkles, Pencil, Check, X, Eye, EyeOff, Settings, Users, Mail, RotateCcw, Archive } from 'lucide-react';
 
 
 interface Form {
@@ -16,6 +16,7 @@ interface Form {
   is_published: boolean;
   created_at: string;
   updated_at: string;
+  deleted_at?: string | null;
 }
 
 interface SharedForm extends Form {
@@ -36,6 +37,8 @@ const Dashboard = () => {
   const { user, profile, signOut, updateDisplayName, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const [forms, setForms] = useState<Form[]>([]);
+  const [trashedForms, setTrashedForms] = useState<Form[]>([]);
+  const [showTrash, setShowTrash] = useState(false);
   const [sharedForms, setSharedForms] = useState<SharedForm[]>([]);
   const [pendingInvites, setPendingInvites] = useState<PendingInvite[]>([]);
   const [loading, setLoading] = useState(true);
@@ -78,7 +81,8 @@ const Dashboard = () => {
     if (error) {
       toast.error(t("Failed to load forms"));
     } else {
-      setForms(data || []);
+      setForms((data || []).filter((f) => !f.deleted_at));
+      setTrashedForms((data || []).filter((f) => f.deleted_at));
     }
     setLoading(false);
   };
@@ -193,13 +197,26 @@ const Dashboard = () => {
   };
 
   const deleteForm = async (id: string) => {
-    const { error } = await supabase.from('forms').delete().eq('id', id);
+    const { error } = await supabase.from('forms').update({ deleted_at: new Date().toISOString(), is_published: false }).eq('id', id);
     if (error) {
-      toast.error(t("Failed to delete form"));
+      toast.error(t('Failed to delete form'));
     } else {
-      toast.success(t("Form deleted"));
-      setForms(forms.filter((f) => f.id !== id));
+      toast.success(t('Form moved to trash'));
+      fetchForms();
     }
+  };
+
+  const restoreForm = async (id: string) => {
+    const { error } = await supabase.from('forms').update({ deleted_at: null }).eq('id', id);
+    if (error) toast.error(t('Failed to restore form'));
+    else { toast.success(t('Form restored')); fetchForms(); }
+  };
+
+  const deleteForever = async (id: string) => {
+    if (!window.confirm(t('Delete this form forever? This cannot be undone.'))) return;
+    const { error } = await supabase.from('forms').delete().eq('id', id);
+    if (error) toast.error(t('Failed to delete form'));
+    else { toast.success(t('Form deleted')); setTrashedForms((list) => list.filter((f) => f.id !== id)); }
   };
 
   const handleSignOut = async () => {
@@ -283,10 +300,40 @@ const Dashboard = () => {
       <main className="container mx-auto px-4 py-8 relative z-10">
         <div className="flex items-center justify-between mb-8">
           <h1 className="text-3xl font-orbitron font-bold text-foreground">{t("My Forms")}</h1>
+          <div className="flex gap-2">
+          <Button variant={showTrash ? 'secondary' : 'outline'} onClick={() => setShowTrash(!showTrash)}>
+            <Archive className="w-5 h-5 me-2" />{t('Trash')} ({trashedForms.length})
+          </Button>
           <Button variant="glow" onClick={() => createForm()}>
             <Plus className="w-5 h-5 mr-2" />{t("Create Form")}</Button>
+          </div>
         </div>
 
+
+        {showTrash && (
+          <section className="glass glow-border rounded-2xl p-6 mb-10 animate-fade-in" aria-label={t('Trash')}>
+            <h2 className="text-xl font-orbitron font-bold text-foreground mb-1">{t('Trash')}</h2>
+            <p className="text-sm text-muted-foreground mb-4">{t('Deleted forms stay here until you restore them or delete them forever.')}</p>
+            {trashedForms.length === 0 ? (
+              <p className="text-muted-foreground text-sm">{t('Trash is empty')}</p>
+            ) : (
+              <div className="space-y-3">
+                {trashedForms.map((form) => (
+                  <div key={form.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border/50 bg-background/40 p-4">
+                    <div>
+                      <p className="font-semibold text-foreground">{form.title}</p>
+                      <p className="text-xs text-muted-foreground">{t('Deleted on')} {new Date(form.deleted_at!).toLocaleString(language === 'he' ? 'he-IL' : 'en-US')}</p>
+                    </div>
+                    <div className="flex gap-2">
+                      <Button size="sm" variant="glow" onClick={() => restoreForm(form.id)}><RotateCcw className="w-4 h-4 me-1" />{t('Restore')}</Button>
+                      <Button size="sm" variant="destructive" onClick={() => deleteForever(form.id)}><Trash2 className="w-4 h-4 me-1" />{t('Delete forever')}</Button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+        )}
         {forms.length === 0 ? (
           <div className="glass glow-border rounded-2xl p-12 text-center">
             <FileText className="w-16 h-16 text-muted-foreground mx-auto mb-4" />

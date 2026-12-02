@@ -1,5 +1,8 @@
 import { useLanguage } from '@/i18n/Language';
 import RatingField from './RatingField';
+import { motion } from 'framer-motion';
+import FormBackgroundEffect from '@/components/forms/FormBackgroundEffect';
+import { resolveAnimations, fieldVariants, type FormAnimationSettings } from '@/lib/formAnimations';
 import { FormField } from '@/types/form';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -14,6 +17,7 @@ interface FormCanvasProps {
     fontFamily: string;
     primaryColor: string;
     logoUrl?: string;
+    animations?: FormAnimationSettings;
     gradientDirection?: string;
     gradientEndColor?: string;
   };
@@ -207,7 +211,7 @@ const FormCanvas = ({
   return (
     <div className="flex-1 flex justify-center">
       <div
-        className={`${deviceWidths[previewDevice]} rounded-xl p-6 min-h-[600px] transition-all duration-300`}
+        className={`${deviceWidths[previewDevice]} rounded-xl p-6 min-h-[600px] transition-all duration-300 relative overflow-hidden`}
         style={{ 
           ...backgroundStyle,
           fontFamily: formSettings.fontFamily
@@ -215,6 +219,7 @@ const FormCanvas = ({
         onDrop={onDrop}
         onDragOver={onDragOver}
       >
+      <FormBackgroundEffect contained type={resolveAnimations(formSettings.animations).background} speed={resolveAnimations(formSettings.animations).speed} color={formSettings.primaryColor} />
       {formSettings.logoUrl && (
         <div className="mb-6 flex justify-center">
           <img 
@@ -229,10 +234,14 @@ const FormCanvas = ({
           <p className="text-muted-foreground font-inter">{t("Drag and drop fields here")}</p>
         </div>
       ) : (
-        <div className="space-y-4" dir="rtl">
+        <div className="space-y-4 relative z-[2]" dir="rtl">
           {fields.map((field, index) => (
-            <div
-              key={field.id}
+            <motion.div
+              key={`${field.id}-${resolveAnimations(formSettings.animations).field}-${resolveAnimations(formSettings.animations).speed}`}
+              custom={index}
+              initial="hidden"
+              animate="show"
+              variants={fieldVariants(resolveAnimations(formSettings.animations).field, resolveAnimations(formSettings.animations).speed)}
               draggable={false}
               onDragOver={(e) => e.preventDefault()}
               onDrop={(e) => handleFieldDrop(e, index)}
@@ -337,7 +346,7 @@ const FormCanvas = ({
                   {renderField(field)}
                 </>
               )}
-            </div>
+            </motion.div>
           ))}
         </div>
       )}

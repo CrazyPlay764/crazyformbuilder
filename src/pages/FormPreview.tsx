@@ -9,6 +9,9 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Progress } from '@/components/ui/progress';
 import { ArrowLeft, ArrowRight, Send, LogIn, CheckCircle, ChevronRight, ChevronLeft, Image, Link2, Upload, X } from 'lucide-react';
 import { toast } from 'sonner';
+import { motion } from 'framer-motion';
+import FormBackgroundEffect from '@/components/forms/FormBackgroundEffect';
+import { resolveAnimations, entranceVariants, fieldVariants, buttonEffectClass } from '@/lib/formAnimations';
 import RatingField from '@/components/FormBuilder/RatingField';
 import { getRatingBounds, isValidRating } from '@/lib/rating';
 import { FormField, Form } from '@/types/form';
@@ -592,6 +595,9 @@ const FormPreview = () => {
   };
 
   const bgMedia = form.settings.backgroundMedia;
+  const anim = resolveAnimations(form.settings.animations);
+  const fieldV = fieldVariants(anim.field, anim.speed);
+  const btnFx = buttonEffectClass(anim.button);
 
   return (
     <div 
@@ -632,7 +638,8 @@ const FormPreview = () => {
           <div className="absolute inset-0 bg-black/40" />
         </div>
       )}
-      <div className="container mx-auto px-4 py-8 max-w-2xl relative z-10">
+      <FormBackgroundEffect type={anim.background} speed={anim.speed} color={form.settings.primaryColor} />
+      <div className="container mx-auto px-4 py-8 max-w-2xl relative z-10" style={{ perspective: 1200 }}>
         {!isEmbed && (
           <div className="mb-6 flex justify-between items-center">
             <Button 
@@ -649,7 +656,7 @@ const FormPreview = () => {
           </div>
         )}
 
-        <div className="bg-background/20 backdrop-blur-sm rounded-2xl p-8 border border-border/30">
+        <motion.div initial="hidden" animate="show" variants={entranceVariants(anim.entrance, anim.speed)} className="bg-background/20 backdrop-blur-sm rounded-2xl p-8 border border-border/30">
           {form.settings.logoUrl && (
             <div className="mb-6 flex justify-center">
               <img 
@@ -671,9 +678,9 @@ const FormPreview = () => {
 
           {submitted ? (
             <div className="text-center py-12 space-y-6">
-              <div className="flex justify-center">
+              <motion.div className="flex justify-center" initial={{ scale: 0, rotate: -180 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', bounce: 0.6, duration: 0.9 }}>
                 <CheckCircle className="w-16 h-16 text-primary" />
-              </div>
+              </motion.div>
               <h2 className="text-2xl font-orbitron font-bold text-foreground">
                 {form.settings.successMessage || t("Thank you! Your form has been submitted successfully.")}
               </h2>
@@ -728,14 +735,14 @@ const FormPreview = () => {
               )}
 
               {/* Current page fields */}
-              {currentPageData?.fields.map((field) => (
-                <div key={field.id} className="space-y-2">
+              {currentPageData?.fields.map((field, fieldIndex) => (
+                <motion.div key={`${currentPage}-${field.id}`} custom={fieldIndex} initial="hidden" animate="show" variants={fieldV} className="space-y-2">
                   <label className="text-sm font-medium text-foreground">
                     {field.label}
                     {field.required && <span className="text-destructive ml-1">*</span>}
                   </label>
                   {renderField(field)}
-                </div>
+                </motion.div>
               ))}
 
               {/* Navigation buttons */}
@@ -755,7 +762,7 @@ const FormPreview = () => {
                 {isLastPage ? (
                   <Button 
                     type="submit" 
-                    className="gap-2"
+                    className={`gap-2 ${btnFx}`}
                     style={{ backgroundColor: form.settings.primaryColor }}
                   >
                     <Send className="w-4 h-4" />
@@ -765,7 +772,7 @@ const FormPreview = () => {
                   <Button
                     type="button"
                     onClick={handleNext}
-                    className="gap-2"
+                    className={`gap-2 ${btnFx}`}
                     style={{ backgroundColor: form.settings.primaryColor }}
                   >{t("הבא")}<ChevronRight className="w-4 h-4" />
                   </Button>
@@ -773,7 +780,7 @@ const FormPreview = () => {
               </div>
             </form>
           )}
-        </div>
+        </motion.div>
 
         <div className="mt-4 text-center">
           <p className="text-xs text-muted-foreground/50">{t("Preview Mode")}</p>

@@ -279,17 +279,7 @@ const FormBuilder = () => {
     }
   };
 
-  const updateFormSettings = (settings: { 
-    backgroundColor: string; 
-    fontFamily: string; 
-    primaryColor: string; 
-    logoUrl?: string;
-    gradientDirection?: string;
-    gradientEndColor?: string;
-    submitButtonText?: string;
-    successMessage?: string;
-    closedFormMessage?: string;
-  }) => {
+  const updateFormSettings = (settings: Form['settings']) => {
     if (form) {
       const newForm = { ...form, settings };
       setForm(newForm);

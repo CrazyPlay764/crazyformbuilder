@@ -186,6 +186,7 @@ export type Database = {
       forms: {
         Row: {
           created_at: string
+          deleted_at: string | null
           description: string | null
           id: string
           is_published: boolean | null
@@ -197,6 +198,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           created_at?: string
+          deleted_at?: string | null
           description?: string | null
           id?: string
           is_published?: boolean | null
@@ -207,6 +209,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          deleted_at?: string | null
           description?: string | null
           id?: string
           is_published?: boolean | null
