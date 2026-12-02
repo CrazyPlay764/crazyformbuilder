@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.1"
+    PostgrestVersion: "14.18"
   }
   public: {
     Tables: {
@@ -25,6 +25,7 @@ export type Database = {
           status: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -68,6 +69,7 @@ export type Database = {
           settings: Json | null
           type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           form_id: string
@@ -113,6 +115,7 @@ export type Database = {
           response_id: string
           value: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           field_id: string
@@ -157,6 +160,7 @@ export type Database = {
           respondent_email: string | null
           submitted_at: string
         }
+        ComputedFields: never
         Insert: {
           form_id: string
           id?: string
@@ -190,6 +194,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -221,6 +226,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -249,6 +255,7 @@ export type Database = {
           url: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -279,6 +286,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -308,7 +316,10 @@ export type Database = {
         Args: { _response_id: string }
         Returns: boolean
       }
-      get_current_user_email: { Args: never; Returns: string }
+      get_current_user_email: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       is_display_name_taken: { Args: { name: string }; Returns: boolean }
       response_belongs_to_published_form: {
         Args: { _response_id: string }
