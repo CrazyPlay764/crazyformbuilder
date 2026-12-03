@@ -10,6 +10,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
 import { ScrollReveal } from './ScrollReveal';
+import { motion } from 'framer-motion';
 
 interface MediaItem {
   type: 'image' | 'video';
@@ -26,7 +27,7 @@ interface SiteUpdate {
 
 const ADMIN_EMAIL = 'danieletigon@gmail.com';
 
-const SiteUpdates = () => {
+const SiteUpdates = ({ standalone = false }: { standalone?: boolean }) => {
   const { t, language } = useLanguage();
   const [updates, setUpdates] = useState<SiteUpdate[]>([]);
   const [loading, setLoading] = useState(true);
@@ -131,11 +132,12 @@ const SiteUpdates = () => {
   };
 
   if (loading) return null;
-  if (updates.length === 0 && !isAdmin) return null;
+  if (updates.length === 0 && !isAdmin && !standalone) return null;
 
   return (
     <section id="updates" className="py-20 relative">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        {!standalone && (
         <ScrollReveal>
           <div className="text-center mb-12">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-sm text-muted-foreground mb-6">
@@ -148,6 +150,7 @@ const SiteUpdates = () => {
             <p className="text-muted-foreground max-w-2xl mx-auto font-inter">{t("העדכונים האחרונים והשיפורים באתר")}</p>
           </div>
         </ScrollReveal>
+        )}
 
         {isAdmin && (
           <div className="mb-8 flex justify-center">
@@ -203,13 +206,16 @@ const SiteUpdates = () => {
           </div>
         )}
 
-        <div className="max-w-3xl mx-auto space-y-4">
+        <div className="max-w-3xl mx-auto relative space-y-8 ps-8 md:ps-12">
+          <div className="absolute top-0 bottom-0 start-3 md:start-5 w-[2px] bg-gradient-to-b from-primary via-accent to-transparent" aria-hidden="true" />
           {updates.map((update, index) => (
-            <ScrollReveal key={update.id} delay={index * 0.1}>
-              <div className="glass-card rounded-xl p-6 group hover:border-primary/30 transition-all duration-300" dir="rtl">
+            <motion.div key={update.id} className="relative" initial={{ opacity: 0, x: 60, scale: 0.95 }} whileInView={{ opacity: 1, x: 0, scale: 1 }} viewport={{ once: true, margin: '-60px' }} transition={{ delay: index * 0.08, type: 'spring', bounce: 0.3 }}>
+              <span className="absolute -start-[29px] md:-start-[37px] top-7 w-4 h-4 rounded-full bg-primary shadow-[0_0_20px_hsl(var(--primary))] ring-4 ring-background" aria-hidden="true" />
+              <div className="glass glow-border rounded-2xl p-6 md:p-8 group hover:-translate-y-1 hover:shadow-[0_20px_60px_-20px_hsl(var(--primary)/0.5)] transition-all duration-500" dir="rtl">
+                {index === 0 && <span className="inline-block mb-3 rounded-full bg-primary/15 border border-primary/40 px-3 py-1 text-xs text-primary font-semibold animate-pulse">{t('Latest')}</span>}
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex-1">
-                    <h3 className="text-lg font-orbitron font-semibold text-foreground mb-2">
+                    <h3 className="text-xl md:text-2xl font-orbitron font-bold text-foreground mb-3 group-hover:text-primary transition-colors">
                       {update.title}
                     </h3>
                     <p className="text-muted-foreground font-inter whitespace-pre-wrap">
@@ -247,7 +253,7 @@ const SiteUpdates = () => {
                   )}
                 </div>
               </div>
-            </ScrollReveal>
+            </motion.div>
           ))}
 
           {updates.length === 0 && isAdmin && (

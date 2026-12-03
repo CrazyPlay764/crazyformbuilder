@@ -256,7 +256,7 @@ const FormBuilder = () => {
       .update({
         title: form.title,
         description: form.description,
-        settings: form.settings,
+        settings: form.settings as unknown as Json,
         is_published: form.is_published,
       })
       .eq('id', form.id);

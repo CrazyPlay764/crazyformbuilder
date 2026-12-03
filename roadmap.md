@@ -1,4 +1,4 @@
-- [ ] Form animations chosen by the editor (entrance, question motion, background effect) shown in the form and builder.
-- [ ] Separate, redesigned Updates page with its own nav link.
-- [ ] Trash for deleted forms: restore, keep, or delete permanently.
-- [ ] Verify all three.
+- [x] Form animations chosen by the editor (entrance, question motion, background effect) shown in the form and builder.
+- [x] Separate, redesigned Updates page with its own nav link.
+- [x] Trash for deleted forms: restore, keep, or delete permanently.
+- [x] Verify all three.

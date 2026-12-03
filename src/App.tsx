@@ -9,6 +9,7 @@ import Dashboard from "./pages/Dashboard";
 import FormBuilder from "./pages/FormBuilder";
 import FormPreview from "./pages/FormPreview";
 import ProfileSettings from "./pages/ProfileSettings";
+import Updates from "./pages/Updates";
 import NotFound from "./pages/NotFound";
 import CustomCursor from "./components/CustomCursor";
 import PageTransition from "./components/PageTransition";
@@ -32,6 +33,7 @@ const App = () => (
             <Route path="/builder/:id" element={<FormBuilder />} />
             <Route path="/form/:id" element={<FormPreview />} />
             <Route path="/settings" element={<ProfileSettings />} />
+            <Route path="/updates" element={<Updates />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </PageTransition>

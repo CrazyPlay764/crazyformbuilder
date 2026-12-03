@@ -25,6 +25,7 @@ const Navbar = () => {
     { name: 'Features', href: '#features' },
     { name: 'About', href: '#about' },
     { name: 'Contact', href: '#contact' },
+    { name: 'Updates', href: '/updates' },
   ];
 
   const handleLogoClick = () => {
@@ -66,8 +67,9 @@ const Navbar = () => {
                 <button
                   key={t(link.name)}
                   onClick={() => {
-                    const element = document.querySelector(link.href);
-                    element?.scrollIntoView({ behavior: 'smooth' });
+                    if (link.href.startsWith('/')) { navigate(link.href); return; }
+                    if (location.pathname !== '/') { navigate('/' + link.href); return; }
+                    document.querySelector(link.href)?.scrollIntoView({ behavior: 'smooth' });
                   }}
                   className="text-muted-foreground hover:text-foreground transition-all duration-300 text-sm font-inter relative group cursor-pointer hover:scale-105"
                 >
@@ -138,8 +140,9 @@ const Navbar = () => {
               <button
                 key={t(link.name)}
                 onClick={() => {
-                  const element = document.querySelector(link.href);
-                  element?.scrollIntoView({ behavior: 'smooth' });
+                  if (link.href.startsWith('/')) navigate(link.href);
+                  else if (location.pathname !== '/') navigate('/' + link.href);
+                  else document.querySelector(link.href)?.scrollIntoView({ behavior: 'smooth' });
                   setIsMobileMenuOpen(false);
                 }}
                 className="text-lg text-muted-foreground hover:text-foreground hover:translate-x-2 transition-all duration-300 font-inter animate-fade-up text-left cursor-pointer"
