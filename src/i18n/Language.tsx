@@ -3,6 +3,21 @@ import { Button } from '@/components/ui/button';
 import { Languages } from 'lucide-react';
 
 const he: Record<string, string> = {
+"Your ideas. Your forms.": "הרעיונות שלכם. הטפסים שלכם.",
+"A little creativity. Endless possibilities.": "קצת יצירתיות. אינסוף אפשרויות.",
+"Make it yours": "בדיוק כמו שאתם אוהבים",
+"Create. Customize. Share.": "יוצרים. מעצבים. משתפים.",
+"One place for every idea.": "מקום אחד לכל רעיון.",
+"Build something great": "בואו ניצור משהו מעולה",
+"Made for your next idea.": "נוצר בשביל הרעיון הבא שלכם.",
+"Home": "בית",
+"Explore": "גלו עוד",
+"Open the studio": "כניסה לעורך",
+"See what's new": "מה חדש באתר",
+"All rights reserved.": "כל הזכויות שמורות.",
+"Everything starts with an idea": "הכול מתחיל ברעיון",
+"Your form, your style": "הטופס שלכם, הסגנון שלכם",
+
 "Trash": "סל מחזור",
 "Form moved to trash": "הטופס הועבר לסל המחזור",
 "Failed to restore form": "שחזור הטופס נכשל",

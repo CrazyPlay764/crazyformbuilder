@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
 
 @layer base {
   :root {
@@ -246,3 +246,57 @@
   @keyframes form-shine { 60%, 100% { transform: translateX(120%); } }
 }
 @media (prefers-reduced-motion: reduce) { .form-btn-shine::after { animation: none; } }
+
+/* Public-site palette; the editor and authored forms retain their own theme. */
+.site-theme {
+  --background: 240 14% 97%;
+  --foreground: 240 18% 15%;
+  --card: 0 0% 100%;
+  --card-foreground: 240 18% 15%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 18% 15%;
+  --primary: 218 90% 52%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 240 14% 93%;
+  --secondary-foreground: 240 18% 20%;
+  --muted: 240 14% 93%;
+  --muted-foreground: 240 6% 45%;
+  --accent: 269 83% 58%;
+  --accent-foreground: 0 0% 100%;
+  --border: 240 12% 89%;
+  --input: 240 12% 89%;
+  --ring: 218 90% 52%;
+  --site-green: 148 64% 38%;
+  --site-pink: 333 89% 63%;
+  --site-lavender: 263 62% 93%;
+  --site-hero: 221 94% 56%;
+  --site-shadow: 0 8px 25px hsl(240 15% 15% / .07);
+  color: hsl(var(--foreground));
+  font-family: 'Rubik', sans-serif;
+}
+.site-theme .font-inter, .site-theme .font-orbitron, .site-theme h1, .site-theme h2, .site-theme h3, .site-theme h4 { font-family: 'Rubik', sans-serif; letter-spacing: 0; }
+.site-theme .gradient-text { background-image: none; background-clip: initial; color: hsl(var(--foreground)); }
+.site-theme .glow-text { text-shadow: none; }
+.site-theme .btn-glow, .site-theme .btn-glow:hover, .site-theme .glow-border { box-shadow: none; }
+.site-theme .glass, .site-theme .glass-strong { background: hsl(var(--card) / .94); border-color: hsl(var(--border)); }
+.site-theme .container { max-width: 1160px; }
+.site-hero { background: hsl(var(--site-hero)); color: hsl(var(--primary-foreground)); }
+.site-tile { box-shadow: var(--site-shadow); transition: transform .25s ease, box-shadow .25s ease; }
+.site-tile:hover { transform: translateY(-4px); }
+.site-green { background: hsl(var(--site-green)); color: hsl(var(--primary-foreground)); }
+.site-purple { background: hsl(var(--accent)); color: hsl(var(--accent-foreground)); }
+.site-pink { background: hsl(var(--site-pink)); color: hsl(var(--primary-foreground)); }
+.site-lavender { background: hsl(var(--site-lavender)); }
+.site-hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.site-hero-copy { max-width: 490px; position: relative; z-index: 1; }
+[dir='rtl'] .site-hero-image { transform: scaleX(-1); }
+.site-theme section[id] { scroll-margin-top: 100px; }
+@media (max-width: 640px) {
+  .site-hero-image { object-position: 70% center; opacity: .3; }
+  [dir='rtl'] .site-hero-image { object-position: 70% center; }
+  .site-hero-copy { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-theme *, .site-theme *::before, .site-theme *::after { animation: none !important; transition: none !important; }
+  .site-tile:hover { transform: none; }
+}
